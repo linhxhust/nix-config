@@ -9,7 +9,6 @@
     ./features/rust
     ./features/nushell
     ./features/user-configurations
-    ./features/omniwm
   ];
 
   nixpkgs.config = {
