@@ -16,6 +16,18 @@ local function setup_cmp()
     },
     sources = {
       default = { 'lsp', 'path', 'snippets' },
+      per_filetype = {
+        terraform = { inherit_defaults = true, 'tofu' },
+      },
+      providers = {
+        lsp = {
+          transform_items = function(ctx, items)
+            if vim.bo[ctx.bufnr].filetype ~= 'terraform' then return items end
+            return require 'conf/tofu_completion'.without_duplicates(ctx, items)
+          end,
+        },
+        tofu = { name = 'Tofu', module = 'conf/tofu_completion' },
+      },
     },
     completion = {
       keyword = { range = 'full' },
