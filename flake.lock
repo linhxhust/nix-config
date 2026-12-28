@@ -1,8 +1,27 @@
 {
   "nodes": {
+    "agent-sandbox": {
+      "inputs": {
+        "nixpkgs": "nixpkgs",
+        "nixpkgs-claude": "nixpkgs-claude"
+      },
+      "locked": {
+        "lastModified": 1798461651,
+        "narHash": "sha256-IuzJRPNwDgxSpY4MVD+rh1Uz9qHtzkSY2Yd2tTLIDoE=",
+        "owner": "linhxhust",
+        "repo": "agent-sandbox",
+        "rev": "17fe60f1ff339f4d0901a504deb8ced8a98854c7",
+        "type": "github"
+      },
+      "original": {
+        "owner": "linhxhust",
+        "repo": "agent-sandbox",
+        "type": "github"
+      }
+    },
     "catppuccin": {
       "inputs": {
-        "nixpkgs": "nixpkgs"
+        "nixpkgs": "nixpkgs_2"
       },
       "locked": {
         "lastModified": 1782648384,
@@ -56,6 +75,38 @@
     },
     "nixpkgs": {
       "locked": {
+        "lastModified": 1798263493,
+        "narHash": "sha256-Xzd94Vb2UCVgPn2bCJ3LAsga+oRiIb8/d8sUdNqcZNY=",
+        "owner": "NixOS",
+        "repo": "nixpkgs",
+        "rev": "dc6ea0273c338051f4e9a3cbfc6f6525e1a04aa0",
+        "type": "github"
+      },
+      "original": {
+        "owner": "NixOS",
+        "ref": "nixpkgs-unstable",
+        "repo": "nixpkgs",
+        "type": "github"
+      }
+    },
+    "nixpkgs-claude": {
+      "locked": {
+        "lastModified": 1798263493,
+        "narHash": "sha256-Xzd94Vb2UCVgPn2bCJ3LAsga+oRiIb8/d8sUdNqcZNY=",
+        "owner": "NixOS",
+        "repo": "nixpkgs",
+        "rev": "dc6ea0273c338051f4e9a3cbfc6f6525e1a04aa0",
+        "type": "github"
+      },
+      "original": {
+        "owner": "NixOS",
+        "ref": "nixpkgs-unstable",
+        "repo": "nixpkgs",
+        "type": "github"
+      }
+    },
+    "nixpkgs_2": {
+      "locked": {
         "lastModified": 1782175435,
         "narHash": "sha256-8d2wCNWKnd86GzKZvbuqqlS+HqMrheXkvRf0qGJ/oA0=",
         "rev": "89570f24e97e614aa34aa9ab1c927b6578a43775",
@@ -67,7 +118,7 @@
         "url": "https://channels.nixos.org/nixpkgs-unstable/nixexprs.tar.xz"
       }
     },
-    "nixpkgs_2": {
+    "nixpkgs_3": {
       "locked": {
         "lastModified": 1795234589,
         "narHash": "sha256-pAEASBc6wof0S58XcSEdZoQ2iFQDkCnZwH+wFLrkd1Q=",
@@ -84,10 +135,11 @@
     },
     "root": {
       "inputs": {
+        "agent-sandbox": "agent-sandbox",
         "catppuccin": "catppuccin",
         "home-manager": "home-manager",
         "nixCats": "nixCats",
-        "nixpkgs": "nixpkgs_2"
+        "nixpkgs": "nixpkgs_3"
       }
     }
   },

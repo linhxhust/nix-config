@@ -9,6 +9,8 @@
     };
     catppuccin.url = "github:catppuccin/nix/main";
     nixCats.url = "github:BirdeeHub/nixCats-nvim";
+    # Keeps its own nixpkgs: its flake.lock pins what is in the sandbox image.
+    agent-sandbox.url = "github:linhxhust/agent-sandbox";
   };
 
   outputs = inputs@{ nixpkgs, home-manager, catppuccin, ... }:

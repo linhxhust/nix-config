@@ -18,6 +18,27 @@ Includes the `darwin-trampoline-apps` Home Manager module so macOS GUI launchers
 
 After switching, run the generated trampoline app refresh during activation by re-running the same command whenever app entries change.
 
+#### Agent sandbox
+
+`features/agent-sandbox` installs the `agent-sandbox` command (alias `sandbox`) from
+[linhxhust/agent-sandbox](https://github.com/linhxhust/agent-sandbox). It needs a running
+Colima. Home Manager only installs the command; build the image and start the proxy with:
+
+```bash
+agent-sandbox setup
+```
+
+To update it, or to apply a change to its `config.nix` that is on GitHub:
+
+```bash
+nix flake update agent-sandbox
+home-manager switch --flake .#linhnguyen@mac-m4
+agent-sandbox setup
+```
+
+To use a local copy of that repo instead, add this to `home-manager switch`:
+`--override-input agent-sandbox path:/path/to/agent-sandbox`.
+
 ### NixOS PC
 
 ```bash
