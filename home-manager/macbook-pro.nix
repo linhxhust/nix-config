@@ -10,6 +10,7 @@
     ./features/nushell
     ./features/user-configurations
     ./features/agent-sandbox
+    ./features/colima
     # ./features/omniwm
   ];
 
@@ -36,8 +37,6 @@
       terraform-ls
       golangci-lint
       gopls
-      colima
-      docker
       kubectl
       kubernetes-helm
       tflint
