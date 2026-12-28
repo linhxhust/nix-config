@@ -11,6 +11,7 @@
     ./features/user-configurations
     ./features/agent-sandbox
     ./features/colima
+    ./features/tenv
     # ./features/omniwm
   ];
 
@@ -32,16 +33,19 @@
       hadolint
       uv
       awscli2
-      terraform
       terraform-ls
       golangci-lint
       gopls
       kubectl
+      kubectx # includes kubens
       kubernetes-helm
       tflint
       zoxide
       eza
       krew
+      jq
+      yq-go
+      gh
       inetutils
       pwgen
       tcptraceroute
@@ -49,7 +53,6 @@
       lazygit
       vscode
       google-cloud-sdk
-      opentofu
       nodejs # includes npm
     ];
   };
@@ -74,6 +77,8 @@
     mounts = [{ location = "~/Workspace/agent"; writable = true; }];
   };
 
+  tenvOpts.tofuVersion = "latest-allowed";
+
   catppuccin = {
     enable = true;
     autoEnable = false;
@@ -91,6 +96,9 @@
     linkApps.enable = false;
     copyApps.enable = true;
   };
+
+  # The `assume` command, to switch between AWS profiles
+  programs.granted.enable = true;
 
   programs.direnv = {
     enable = true;
