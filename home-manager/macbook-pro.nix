@@ -9,6 +9,7 @@
     ./features/rust
     ./features/nushell
     ./features/user-configurations
+    ./features/agent-sandbox
     # ./features/omniwm
   ];
 

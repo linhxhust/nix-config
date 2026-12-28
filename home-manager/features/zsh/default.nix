@@ -109,7 +109,6 @@
       uuidgen = "uuidgen | tr A-F a-f";
       ls = "eza --icons=always";
       cd = "z";
-      sandbox = "make -f ~/Workspace/personal/agent-sandbox/Makefile";
     };
     syntaxHighlighting.enable = true;
     history = { size = 1000000; };
