@@ -85,6 +85,13 @@
 
   fonts.fontconfig.enable = true;
 
+  # Real copies of the apps, which Spotlight and the Dock can use, unlike links to the store.
+  # This is only the default from stateVersion 25.11 on.
+  targets.darwin = {
+    linkApps.enable = false;
+    copyApps.enable = true;
+  };
+
   programs.direnv = {
     enable = true;
     nix-direnv.enable = true;

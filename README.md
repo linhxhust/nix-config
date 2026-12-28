@@ -14,9 +14,9 @@ Home Manager flake for personal machines:
 home-manager switch --flake .#linhnguyen@mac-m4
 ```
 
-Includes the `darwin-trampoline-apps` Home Manager module so macOS GUI launchers can be generated for terminal apps.
-
-After switching, run the generated trampoline app refresh during activation by re-running the same command whenever app entries change.
+GUI apps are copied to `~/Applications/Home Manager Apps`, where Spotlight and the Dock find them.
+macOS may ask to let the terminal manage apps; without that permission the switch stops. It is in
+System Settings > Privacy & Security > App Management.
 
 #### Colima
 
@@ -86,7 +86,7 @@ To use a local copy of that repo instead, add this to `home-manager switch`:
 home-manager switch --flake .#linhnguyen@nixos-pc
 ```
 
-The NixOS PC profile reuses the same shared Home Manager features as the macOS profile, but uses the Linux home directory `/home/linhnguyen` and does not load the macOS trampoline app module.
+The NixOS PC profile reuses the same shared Home Manager features as the macOS profile but uses the Linux home directory `/home/linhnguyen`.
 
 ### HP ProDesk
 
