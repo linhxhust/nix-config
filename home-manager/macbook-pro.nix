@@ -10,6 +10,7 @@
     ./features/nushell
     ./features/user-configurations
     ./features/agent-sandbox
+    ./features/colima
     # ./features/omniwm
   ];
 
@@ -36,8 +37,6 @@
       terraform-ls
       golangci-lint
       gopls
-      colima
-      docker
       kubectl
       kubernetes-helm
       tflint
@@ -72,6 +71,13 @@
   };
 
   tmuxOpts.shell = config.userConf.shellProgram;
+
+  colimaOpts = {
+    cpu = 4;
+    memory = 8;
+    disk = 100;
+    mounts = [{ location = "~"; writable = true; }];
+  };
 
   catppuccin = {
     enable = true;

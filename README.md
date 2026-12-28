@@ -18,14 +18,56 @@ Includes the `darwin-trampoline-apps` Home Manager module so macOS GUI launchers
 
 After switching, run the generated trampoline app refresh during activation by re-running the same command whenever app entries change.
 
+#### Colima
+
+`features/colima` installs Colima and docker, and starts the VM at login. Its size and the
+directories that it shares with containers are set in the machine's file:
+
+```nix
+colimaOpts = {
+  cpu = 4;
+  memory = 8;
+  mounts = [
+    { location = "~/Workspace"; writable = true; }
+    { location = "~/Documents/reference"; } # read-only
+  ];
+};
+```
+
+By default all of `~` is mounted as writable, like Colima itself does. A shorter list also limits
+what an agent could reach after breaking out of the sandbox.
+
+There are also options for `disk`, `rosetta`, `kubernetes`, `vmType`, `mountType` and
+`startAtLogin`, and `extraSettings` for anything else in `colima.yaml`. A switch that changes
+any of this restarts the VM and its containers. Settings that are not declared can still be
+changed in `~/.colima/default/colima.yaml`, which a switch only merges into. The log is
+`~/Library/Logs/colima.log`.
+
+`vmType` (default `vz`) and `mountType` (default `virtiofs`) only apply to a new VM; Colima
+ignores a change for an existing one, with a warning in the log.
+
+Before the first switch with this feature, stop a Colima that you started by hand with
+`colima stop`. Otherwise the service cannot take over.
+
 #### Agent sandbox
 
 `features/agent-sandbox` installs the `agent-sandbox` command (alias `sandbox`) from
 [linhxhust/agent-sandbox](https://github.com/linhxhust/agent-sandbox). It needs a running
-Colima. Home Manager only installs the command; build the image and start the proxy with:
+Colima, see above.
 
-```bash
-agent-sandbox setup
+`home-manager switch` also runs `agent-sandbox setup` when the image or the proxy is out of
+date. The first time downloads a few GB, and each time restarts the proxy, which interrupts
+open sandboxes. If it fails, for example because Colima is not running, the switch still
+completes with a warning; run `agent-sandbox setup` yourself afterwards. To always do that by
+hand, set `agentSandboxOpts.setupOnSwitch = false`.
+
+To allow more domains or add tools, set this in the machine's file and switch:
+
+```nix
+agentSandboxOpts = {
+  extraAllowedDomains = [ ".example.com" ];
+  extraPackages = [ "kubectl" ];
+};
 ```
 
 To update it, or to apply a change to its `config.nix` that is on GitHub:
@@ -33,7 +75,6 @@ To update it, or to apply a change to its `config.nix` that is on GitHub:
 ```bash
 nix flake update agent-sandbox
 home-manager switch --flake .#linhnguyen@mac-m4
-agent-sandbox setup
 ```
 
 To use a local copy of that repo instead, add this to `home-manager switch`:
