@@ -27,7 +27,8 @@ local function setup_lsp_tofu()
   end
 
   vim.lsp.config('tofu_ls', {
-    cmd = { cmd, 'serve' },
+    -- It logs every request with the text of the file, which Neovim would write to lsp.log
+    cmd = { cmd, 'serve', '-log-file=/dev/null' },
     filetypes = { 'terraform', 'terraform-vars' },
     -- The whole repository, so that a module and the code that uses it share a server
     root_markers = { '.git', '.terraform' },
