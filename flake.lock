@@ -6,11 +6,11 @@
         "nixpkgs-claude": "nixpkgs-claude"
       },
       "locked": {
-        "lastModified": 1798473585,
-        "narHash": "sha256-bBruQptUnSjaPN6I3l0W2I9BUQdylrNwjROBBTWm+Ks=",
+        "lastModified": 1798475231,
+        "narHash": "sha256-H0ZJTE//uc6TxH0FRBENk0P8eoueXoHOE8VfATCrW+Q=",
         "owner": "linhxhust",
         "repo": "agent-sandbox",
-        "rev": "8d4437993bf2167adf7b08523202e1bdf471f1e3",
+        "rev": "c9f13eb4bf87d3ea0371a33a49e3048059c19f3e",
         "type": "github"
       },
       "original": {
@@ -60,11 +60,11 @@
     },
     "nixCats": {
       "locked": {
-        "lastModified": 1777273601,
-        "narHash": "sha256-xBUa8Tl9V7IXI+VmLEuDc81La/EhoSn1C3EVSnJ3cfU=",
+        "lastModified": 1787720571,
+        "narHash": "sha256-jvoTU61m2p2knJMIvDwWqkhf5CrmKCkiCO0KR3GIryw=",
         "owner": "BirdeeHub",
         "repo": "nixCats-nvim",
-        "rev": "f69ea013e328841a7def7037ed59788a76be8816",
+        "rev": "8fcebab53bfe800b963e8db5e28b63baa65850d3",
         "type": "github"
       },
       "original": {
