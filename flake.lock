@@ -6,11 +6,11 @@
         "nixpkgs-claude": "nixpkgs-claude"
       },
       "locked": {
-        "lastModified": 1798461651,
-        "narHash": "sha256-IuzJRPNwDgxSpY4MVD+rh1Uz9qHtzkSY2Yd2tTLIDoE=",
+        "lastModified": 1798473585,
+        "narHash": "sha256-bBruQptUnSjaPN6I3l0W2I9BUQdylrNwjROBBTWm+Ks=",
         "owner": "linhxhust",
         "repo": "agent-sandbox",
-        "rev": "17fe60f1ff339f4d0901a504deb8ced8a98854c7",
+        "rev": "8d4437993bf2167adf7b08523202e1bdf471f1e3",
         "type": "github"
       },
       "original": {
