@@ -8,7 +8,8 @@ let
     inherit (pkgs.stdenv.hostPlatform) system;
     inherit (config.agentSandboxOpts) extraAllowedDomains extraPackages;
   };
-  waitForColima = pkgs.stdenv.hostPlatform.isDarwin && config.services.colima.enable;
+  waitForColima = pkgs.stdenv.hostPlatform.isDarwin && config.services.colima.enable
+    && config.services.colima.profiles.default.isService;
 in {
   options.agentSandboxOpts = {
     extraAllowedDomains = lib.mkOption {

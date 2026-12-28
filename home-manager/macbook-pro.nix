@@ -72,6 +72,13 @@
 
   tmuxOpts.shell = config.userConf.shellProgram;
 
+  colimaOpts = {
+    cpu = 4;
+    memory = 8;
+    disk = 100;
+    mounts = [{ location = "~"; writable = true; }];
+  };
+
   catppuccin = {
     enable = true;
     autoEnable = false;
