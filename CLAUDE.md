@@ -17,7 +17,6 @@ system services, drivers and mounts belong to the OS.
 - Settings that differ per machine: an option in the feature, named like `tmuxOpts` or
   `tailscaleOpts`, and set in the machine's file. Options shared by several features are in
   `features/user-configurations` (`userConf`).
-- `modules/home-manager`: only for reusable modules without personal settings.
 
 A feature can be imported by all machines. Before changing one, see who imports it with
 `grep -rn 'features/<name>' home-manager`, and guard platform-specific parts with

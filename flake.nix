@@ -17,7 +17,6 @@
     let
       darwinSystem = "aarch64-darwin";
       linuxSystem = "x86_64-linux";
-      homeManagerModules = import ./modules/home-manager;
     in {
       formatter.${darwinSystem} = nixpkgs.legacyPackages.${darwinSystem}.nixfmt;
       formatter.${linuxSystem} = nixpkgs.legacyPackages.${linuxSystem}.nixfmt;
@@ -31,7 +30,6 @@
 
           modules = [
             catppuccin.homeModules.catppuccin
-            homeManagerModules.darwin-trampoline-apps
             ./home-manager/macbook-pro.nix
           ];
         };
@@ -44,7 +42,6 @@
 
           modules = [
             catppuccin.homeModules.catppuccin
-            homeManagerModules.darwin-trampoline-apps
             ./home-manager/nixos-pc.nix
           ];
         };
@@ -57,7 +54,6 @@
 
           modules = [
             catppuccin.homeModules.catppuccin
-            homeManagerModules.darwin-trampoline-apps
             ./home-manager/hp-prodesk.nix
           ];
         };
