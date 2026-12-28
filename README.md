@@ -49,6 +49,19 @@ ignores a change for an existing one, with a warning in the log.
 Before the first switch with this feature, stop a Colima that you started by hand with
 `colima stop`. Otherwise the service cannot take over.
 
+#### OpenTofu
+
+`features/tenv` runs `tofu` in the version that a project asks for, and downloads it when it is
+missing. An `.opentofu-version` file in the project comes first, then the default from the
+machine's file. There is no `terraform` command.
+
+```nix
+tenvOpts.tofuVersion = "latest-allowed"; # or an exact version, such as "1.11.2"
+```
+
+`latest-allowed` is the latest version that `required_version` accepts. Every switch installs the
+latest OpenTofu, or the version that is set here.
+
 #### Agent sandbox
 
 `features/agent-sandbox` installs the `agent-sandbox` command (alias `sandbox`) from

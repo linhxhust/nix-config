@@ -18,44 +18,28 @@ local function resolve_bin(bin)
   return nil
 end
 
-local function terraform_definition_handler(err, result, ctx, config)
-  if err and err.code == -32098 and err.message == 'no reference origin found' then
-    return
-  end
+local function setup_lsp_tofu()
+  require 'conf/tofu'.setup()
 
-  return vim.lsp.handlers.definition(err, result, ctx, config)
-end
-
-local function setup_lsp_terraform()
-  local cmd = resolve_bin('terraform-ls')
+  local cmd = resolve_bin('tofu-ls')
   if not cmd then
     return
   end
 
-  vim.lsp.config('terraform-ls', {
+  vim.lsp.config('tofu_ls', {
     cmd = { cmd, 'serve' },
-    filetypes = { 'terraform', 'tf' },
-    root_markers = {
-      '.terraform.lock.hcl',
-      '.terraform',
-      'versions.tf',
-      'providers.tf',
-      'main.tf',
-    },
-    handlers = {
-      ['textDocument/definition'] = terraform_definition_handler,
-    },
-    settings = {
-      terraform = {
-        experimentalFeatures = {
-          prefillRequiredFields = true,
-          validateOnSave = true,
-        },
+    filetypes = { 'terraform', 'terraform-vars' },
+    -- The whole repository, so that a module and the code that uses it share a server
+    root_markers = { '.git', '.terraform' },
+    -- tofu-ls does not read `settings`
+    init_options = {
+      experimentalFeatures = {
+        prefillRequiredFields = true,
       },
     },
   })
 
-  vim.lsp.enable('terraform-ls')
+  vim.lsp.enable('tofu_ls')
 end
 
 local function setup_lsp_go()
@@ -155,7 +139,7 @@ local function setup_lsp()
   setup_lsp_go()
   setup_lsp_lua()
   setup_lsp_nix()
-  setup_lsp_terraform()
+  setup_lsp_tofu()
   setup_lsp_python()
 
   vim.lsp.enable('ts_ls')
