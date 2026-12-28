@@ -62,7 +62,7 @@
   # Without a name, these pick from a list. The other machines do not have kubectx.
   programs.zsh.shellAliases = {
     kcu = lib.mkForce "kubectx";
-    kn = "kubens";
+    kns = "kubens";
   };
 
   userConf = {
