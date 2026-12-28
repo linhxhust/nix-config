@@ -30,7 +30,6 @@
       nerd-fonts.jetbrains-mono
       nerd-fonts.iosevka
       hadolint
-      lima
       uv
       awscli2
       terraform
@@ -46,12 +45,8 @@
       inetutils
       pwgen
       tcptraceroute
-      ansible
       markdownlint-cli
-      azure-cli
       lazygit
-      swiftlint
-      xcodegen
       vscode
       google-cloud-sdk
       opentofu
@@ -76,7 +71,7 @@
     cpu = 4;
     memory = 8;
     disk = 100;
-    mounts = [{ location = "~"; writable = true; }];
+    mounts = [{ location = "~/Workspace/agent"; writable = true; }];
   };
 
   catppuccin = {
