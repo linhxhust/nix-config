@@ -12,6 +12,7 @@ local function setup_cmp()
       preset = 'default',
       ['<C-space>'] = {},
       ['<Tab>'] = { 'select_and_accept', 'fallback' },
+      ['<CR>'] = { 'accept', 'fallback' },
       ['<C-y>'] = {},
     },
     sources = {
