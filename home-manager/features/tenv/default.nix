@@ -35,7 +35,7 @@ in {
     # tenv prefers versions that are installed over newer ones, so "latest" would stay at the
     # first one. Without a network, only warn.
     home.activation.tenvInstallTofu = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
-      run ${lib.getExe pkgs.tenv} tofu install ${lib.escapeShellArg toInstall} ||
+      run ${lib.getExe' pkgs.tenv "tenv"} tofu install ${lib.escapeShellArg toInstall} ||
         warnEcho "Could not install OpenTofu ${toInstall}. Try: tenv tofu install '${toInstall}'"
     '';
   };
