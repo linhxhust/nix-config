@@ -23,8 +23,8 @@ let
         nixd
         nixfmt
         fd
-        terraform-ls
-        terraform
+        tofu-ls
+        opentofu # for tofu-ls, when the machine has no tofu
         lazygit
         pyright
         ruff
