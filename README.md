@@ -52,11 +52,11 @@ Before the first switch with this feature, stop a Colima that you started by han
 #### OpenTofu
 
 `features/tenv` runs `tofu` in the version that a project asks for, and downloads it when it is
-missing. An `.opentofu-version` file in the project comes first, then the default from the
-machine's file. There is no `terraform` command.
+missing. An `.opentofu-version` file in the project comes first, then the version from the
+machine's file, or else the default of the feature. There is no `terraform` command.
 
 ```nix
-tenvOpts.tofuVersion = "latest-allowed"; # or an exact version, such as "1.11.2"
+tenvOpts.tofuVersion = "latest-allowed"; # the default is an exact version
 ```
 
 `latest-allowed` is the latest version that `required_version` accepts. tenv prefers versions that

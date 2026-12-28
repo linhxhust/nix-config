@@ -83,8 +83,6 @@
     mounts = [{ location = "~/Workspace/agent"; writable = true; }];
   };
 
-  tenvOpts.tofuVersion = "latest-allowed";
-
   catppuccin = {
     enable = true;
     autoEnable = false;
