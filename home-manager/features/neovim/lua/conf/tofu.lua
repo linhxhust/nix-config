@@ -13,7 +13,7 @@ local not_resources = {
   each = true, count = true, self = true, path = true, terraform = true, tofu = true,
 }
 
-local function tofu_files(dir)
+function M.files(dir)
   local files = {}
   for name, type in vim.fs.dir(dir) do
     if type ~= 'directory' and (name:match('%.tf$') or name:match('%.tofu$')) then
@@ -25,7 +25,7 @@ local function tofu_files(dir)
 end
 
 -- Prefers an open buffer, which can have changes that are not saved.
-local function read_lines(path)
+function M.read_lines(path)
   local bufnr = vim.fn.bufnr(path)
   if bufnr ~= -1 and vim.api.nvim_buf_is_loaded(bufnr) then
     return vim.api.nvim_buf_get_lines(bufnr, 0, -1, false)
@@ -34,7 +34,7 @@ local function read_lines(path)
 end
 
 -- How many blocks a line opens, less those it closes. Braces in strings and comments do not count.
-local function depth_change(line)
+function M.depth_change(line)
   local code = line:gsub('"[^"]*"', ''):gsub('#.*', ''):gsub('//.*', '')
   return select(2, code:gsub('{', '')) - select(2, code:gsub('}', ''))
 end
@@ -46,8 +46,8 @@ local function find_block(dir, ...)
     pattern = pattern .. '%s+"' .. vim.pesc(label) .. '"'
   end
   pattern = pattern .. '%s*{'
-  for _, path in ipairs(tofu_files(dir)) do
-    local lines = read_lines(path)
+  for _, path in ipairs(M.files(dir)) do
+    local lines = M.read_lines(path)
     for lnum, line in ipairs(lines) do
       if line:match(pattern) then
         return { path = path, lnum = lnum, col = #line:match('^%s*') }, lines
@@ -60,7 +60,7 @@ local function is_relative(source)
   return source:match('^%.%.?/') or source == '.' or source == '..'
 end
 
-local function module_dir(dir, name)
+function M.module_dir(dir, name)
   local block, lines = find_block(dir, 'module', name)
   if block then
     local depth = 0
@@ -73,7 +73,7 @@ local function module_dir(dir, name)
       elseif source then
         break
       end
-      depth = depth + depth_change(line)
+      depth = depth + M.depth_change(line)
       if depth <= 0 then break end
     end
   end
@@ -96,7 +96,7 @@ local function open_module(dir)
     local path = vim.fs.joinpath(dir, name)
     if vim.fn.filereadable(path) == 1 then return { path = path, lnum = 1, col = 0 } end
   end
-  return { path = tofu_files(dir)[1] or dir, lnum = 1, col = 0 }
+  return { path = M.files(dir)[1] or dir, lnum = 1, col = 0 }
 end
 
 -- The reference under the cursor as a list of names, without indexes such as [0] or ["a"], and
@@ -135,7 +135,7 @@ end
 local function enclosing_module(above)
   local depth = 0
   for lnum = #above, 1, -1 do
-    depth = depth + depth_change(above[lnum])
+    depth = depth + M.depth_change(above[lnum])
     if depth > 0 then return above[lnum]:match('^%s*module%s+"([^"]+)"') end
   end
 end
@@ -153,12 +153,12 @@ function M.find(path, line, col, above)
   end
 
   local module_name = line:match('^%s*module%s+"([^"]+)"')
-  if module_name then return open_module(module_dir(dir, module_name)) end
+  if module_name then return open_module(M.module_dir(dir, module_name)) end
 
   local input, equals = line:match('^%s*([%w_-]+)%s*()=')
   if input and col < equals then
     local parent = enclosing_module(above)
-    local target = parent and module_dir(dir, parent)
+    local target = parent and M.module_dir(dir, parent)
     return target and vim.fn.isdirectory(target) == 1 and find_block(target, 'variable', input) or nil
   end
 
@@ -166,7 +166,7 @@ function M.find(path, line, col, above)
   if not names or not names[2] then return end
   if names[1] == 'module' then
     if index >= 3 then
-      local target = module_dir(dir, names[2])
+      local target = M.module_dir(dir, names[2])
       return target and vim.fn.isdirectory(target) == 1 and find_block(target, 'output', names[3]) or nil
     end
     return (find_block(dir, 'module', names[2]))
