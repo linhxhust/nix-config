@@ -1,4 +1,4 @@
-{ pkgs, config, ... }: {
+{ pkgs, lib, config, ... }: {
   imports = [
     ./features/alacritty
     ./features/git
@@ -38,6 +38,7 @@
       gopls
       kubectl
       kubectx # includes kubens
+      fzf # kubectx and kubens use it to pick from a list
       kubernetes-helm
       tflint
       zoxide
@@ -57,6 +58,12 @@
   };
 
   programs.home-manager.enable = true;
+
+  # Without a name, these pick from a list. The other machines do not have kubectx.
+  programs.zsh.shellAliases = {
+    kcu = lib.mkForce "kubectx";
+    kn = "kubens";
+  };
 
   userConf = {
     terminalFontSize = 14.0;
