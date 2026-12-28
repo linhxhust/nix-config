@@ -13,7 +13,7 @@ let
 in {
   options.tenvOpts.tofuVersion = lib.mkOption {
     type = lib.types.str;
-    default = "latest-allowed";
+    default = "1.13.13";
     example = "1.11.2";
     description = ''
       OpenTofu version for projects without a version file, such as .opentofu-version. An exact
