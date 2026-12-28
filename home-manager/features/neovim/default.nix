@@ -23,7 +23,7 @@ let
         nixd
         nixfmt
         fd
-        tofu-ls
+        (callPackage ./tofu-ls.nix { })
         opentofu # for tofu-ls, when the machine has no tofu
         lazygit
         pyright
