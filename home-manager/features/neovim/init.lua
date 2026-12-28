@@ -21,6 +21,9 @@ local function setup_cmp()
       },
       providers = {
         lsp = {
+          -- tofu-ls takes a second or more to load a large provider, such as aws. Show what the
+          -- tofu source has without waiting for it.
+          async = function() return vim.bo.filetype == 'terraform' end,
           transform_items = function(ctx, items)
             if vim.bo[ctx.bufnr].filetype ~= 'terraform' then return items end
             return require 'conf/tofu_completion'.without_duplicates(ctx, items)
@@ -109,6 +112,7 @@ local function bootstrap()
   })
   setup_treesitter()
   require 'conf/autocommands'.setup()
+  require 'conf/statusline'.setup()
   require 'conf/user_commands'.setup()
 
   require 'lspkind'.init()

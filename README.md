@@ -59,8 +59,8 @@ machine's file. There is no `terraform` command.
 tenvOpts.tofuVersion = "latest-allowed"; # or an exact version, such as "1.11.2"
 ```
 
-`latest-allowed` is the latest version that `required_version` accepts. Every switch installs the
-latest OpenTofu, or the version that is set here.
+`latest-allowed` is the latest version that `required_version` accepts. tenv prefers versions that
+are installed, so it stays on those until you run `tenv tofu install latest`.
 
 #### Agent sandbox
 
