@@ -45,7 +45,6 @@
       krew
       jq
       yq-go
-      gh
       inetutils
       pwgen
       tcptraceroute
