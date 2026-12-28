@@ -55,6 +55,7 @@
       vscode
       google-cloud-sdk
       opentofu
+      nodejs # includes npm
     ];
   };
 
