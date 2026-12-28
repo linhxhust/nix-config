@@ -49,11 +49,11 @@ ignores a change for an existing one, with a warning in the log.
 Before the first switch with this feature, stop a Colima that you started by hand with
 `colima stop`. Otherwise the service cannot take over.
 
-#### OpenTofu and Terraform
+#### OpenTofu
 
-`features/tenv` picks the version of `tofu` and `terraform` for each project, and downloads it when
-it is missing. A version file in the project comes first (`.opentofu-version` or
-`.terraform-version`), then the default from the machine's file:
+`features/tenv` runs `tofu` in the version that a project asks for, and downloads it when it is
+missing. An `.opentofu-version` file in the project comes first, then the default from the
+machine's file. There is no `terraform` command.
 
 ```nix
 tenvOpts.tofuVersion = "latest-allowed"; # or an exact version, such as "1.11.2"
