@@ -18,6 +18,7 @@ end
 
 local function setup_lsp_tofu()
   require 'conf/tofu'.setup()
+  require 'conf/tflint'.setup()
 
   local cmd = resolve_bin('tofu-ls')
   if not cmd then
