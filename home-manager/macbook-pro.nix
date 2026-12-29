@@ -83,6 +83,8 @@
     mounts = [{ location = "~/Workspace/agent"; writable = true; }];
   };
 
+  neovimOpts.homeConfiguration = "linhnguyen@mac-m4";
+
   catppuccin = {
     enable = true;
     autoEnable = false;

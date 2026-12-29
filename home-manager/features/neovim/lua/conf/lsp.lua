@@ -1,5 +1,3 @@
-local _, nixCats_extra = pcall(function() return require('nixCats').extra end)
-
 local function setup_lsp_rust()
 end
 
@@ -112,21 +110,20 @@ local function setup_lsp_lua()
 end
 
 local function setup_lsp_nix()
+  local exprs = vim.g.nixd_exprs or {} -- from default.nix
   vim.lsp.config('nixd', {
+    cmd = { 'nixd', '--log=error' }, -- otherwise every request ends up in lsp.log
     settings = {
       nixd = {
         nixpkgs = {
-          expr = nixCats_extra('nixdExtras.nixpkgs'),
+          expr = exprs.nixpkgs,
         },
         formatting = {
           command = { 'nixfmt' },
         },
         options = {
-          nixos = {
-            expr = nixCats_extra('nixdExtras.nixos_options'),
-          },
           ['home-manager'] = {
-            expr = nixCats_extra('nixdExtras.home_manager_options'),
+            expr = exprs.home_manager_options,
           },
         },
       },
