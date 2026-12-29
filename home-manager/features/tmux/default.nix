@@ -19,7 +19,13 @@
       plugins = with pkgs; [
         tmuxPlugins.resurrect
         tmuxPlugins.yank
-        tmuxPlugins.better-mouse-mode
+        {
+          plugin = tmuxPlugins.better-mouse-mode;
+          # Scroll in less and man too, which do not handle the mouse
+          extraConfig = ''
+            set -g @emulate-scroll-for-no-mouse-alternate-buffer "on"
+          '';
+        }
         # {
         #   plugin = tmuxPlugins.catppuccin.overrideAttrs (prevAttrs: {
         #     src = pkgs.fetchFromGitHub {
@@ -65,7 +71,8 @@
 
         # use vim key bindings
         setw -g mode-keys vi
-        set-option -g mouse off
+        # Otherwise the terminal turns scrolling into the arrow keys, which go through the shell history
+        set-option -g mouse on
 
         # decrease command delay (increases vim responsiveness)
         set -sg escape-time 1
