@@ -45,6 +45,13 @@ local function inlay_toggle()
   vim.lsp.inlay_hint.enable(not vim.lsp.inlay_hint.is_enabled(filter), filter)
 end
 
+local function blame_line()
+  Snacks.git.blame_line({
+    env = { GIT_PAGER = 'cat' }, -- a pager would stop after the first page
+    win = { keys = { q = 'close', ['<esc>'] = 'close' } },
+  })
+end
+
 -- The picker would check out the commit, over changes that are not committed
 local function show_line_history()
   Snacks.picker.git_log_line({
@@ -133,8 +140,7 @@ local function setup_mappings()
       ['<leader>gc'] = { Snacks.picker.git_log, 'git find commits' },
       ['<leader>gg'] = { Snacks.picker.git_log_file, 'git find commits for current buffer' },
       ['<leader>gl'] = { '<cmd>LazyGit<cr>', 'open lazygit' },
-      ['<leader>gb'] = { '<cmd>Git blame<cr>', 'git blame of the file' },
-      ['<leader>gB'] = { function() Snacks.git.blame_line() end, 'git blame of the line' },
+      ['<leader>gb'] = { blame_line, 'git blame of the line' },
       ['<leader>gL'] = { show_line_history, 'git history of the line' },
       ['<leader>gs'] = { Snacks.picker.git_status, 'git changed files' },
       ['<leader>gh'] = { Snacks.picker.git_diff, 'git changed hunks' },

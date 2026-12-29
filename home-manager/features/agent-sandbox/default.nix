@@ -64,6 +64,6 @@ in {
           warnEcho "agent-sandbox is not set up. Fix the error above, then run: agent-sandbox setup"
       '');
 
-    programs.zsh.shellAliases.sandbox = "agent-sandbox";
+    programs.zsh.shellAliases.sb = "agent-sandbox";
   };
 }
