@@ -64,7 +64,7 @@ are installed, so it stays on those until you run `tenv tofu install latest`.
 
 #### Agent sandbox
 
-`features/agent-sandbox` installs the `agent-sandbox` command (alias `sandbox`) from
+`features/agent-sandbox` installs the `agent-sandbox` command (alias `sb`) from
 [linhxhust/agent-sandbox](https://github.com/linhxhust/agent-sandbox). It needs a running
 Colima, see above.
 
