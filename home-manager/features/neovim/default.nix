@@ -56,6 +56,7 @@ in {
         fd
         (callPackage ./tofu-ls.nix { })
         opentofu # for tofu-ls, when the machine has no tofu
+        tflint
         lazygit
         pyright
         ruff
