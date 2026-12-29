@@ -76,6 +76,8 @@
     prefix = "C-b";
   };
 
+  neovimOpts.homeConfiguration = "linhnguyen@hp-prodesk";
+
   catppuccin = {
     enable = true;
     autoEnable = false;

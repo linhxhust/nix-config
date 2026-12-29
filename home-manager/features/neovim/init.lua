@@ -1,9 +1,3 @@
--- Set catppuccin flavor from nixCats extra
-local ok, nixCats_extra = pcall(function() return require('nixCats').extra end)
-if ok and nixCats_extra and nixCats_extra.catppuccin_flavour then
-  vim.g.catppuccin_flavour = nixCats_extra.catppuccin_flavour
-end
-
 local function setup_cmp()
   require 'luasnip'
   require 'blink.cmp'.setup({

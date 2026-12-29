@@ -62,6 +62,8 @@
 
   tmuxOpts.shell = config.userConf.shellProgram;
 
+  neovimOpts.homeConfiguration = "linhnguyen@nixos-pc";
+
   catppuccin = {
     enable = true;
     autoEnable = false;
