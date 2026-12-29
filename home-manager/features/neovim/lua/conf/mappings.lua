@@ -45,6 +45,26 @@ local function inlay_toggle()
   vim.lsp.inlay_hint.enable(not vim.lsp.inlay_hint.is_enabled(filter), filter)
 end
 
+-- The picker would check out the commit, over changes that are not committed
+local function show_line_history()
+  Snacks.picker.git_log_line({
+    confirm = function(picker, item)
+      picker:close()
+      if item then vim.cmd('Gedit ' .. item.commit) end
+    end,
+  })
+end
+
+local function copy_git_link()
+  Snacks.gitbrowse({
+    notify = false,
+    open = function(url)
+      vim.fn.setreg('+', url)
+      vim.notify('Copied ' .. url)
+    end,
+  })
+end
+
 local function setup_mappings()
   vim.o.timeoutlen = 300
   local folders = {
@@ -113,6 +133,15 @@ local function setup_mappings()
       ['<leader>gc'] = { Snacks.picker.git_log, 'git find commits' },
       ['<leader>gg'] = { Snacks.picker.git_log_file, 'git find commits for current buffer' },
       ['<leader>gl'] = { '<cmd>LazyGit<cr>', 'open lazygit' },
+      ['<leader>gb'] = { '<cmd>Git blame<cr>', 'git blame of the file' },
+      ['<leader>gB'] = { function() Snacks.git.blame_line() end, 'git blame of the line' },
+      ['<leader>gL'] = { show_line_history, 'git history of the line' },
+      ['<leader>gs'] = { Snacks.picker.git_status, 'git changed files' },
+      ['<leader>gh'] = { Snacks.picker.git_diff, 'git changed hunks' },
+      ['<leader>gd'] = { '<cmd>Gvdiffsplit HEAD<cr>', 'git diff of the file with HEAD' },
+      ['<leader>gw'] = { Snacks.picker.git_branches, 'git switch branch' },
+      ['<leader>go'] = { function() Snacks.gitbrowse() end, 'open in the browser' },
+      ['<leader>gy'] = { copy_git_link, 'copy the link to the line' },
       ['\\'] = { function() Snacks.explorer() end, 'open file relative to current buffer' },
 
       -- buffer navigation
@@ -133,6 +162,8 @@ local function setup_mappings()
       ['<leader>t<space>'] = { require 'treesj'.toggle, 'treesitter - toggle split join' },
     },
     v = {
+      ['<leader>go'] = { function() Snacks.gitbrowse() end, 'open the lines in the browser' },
+      ['<leader>gy'] = { copy_git_link, 'copy the link to the lines' },
       ['<leader>.'] = { '<esc><cmd>lua vim.lsp.buf.range_code_action()<CR>', 'code range actions' },
       ['<leader>sc'] = { Snacks.picker.grep_word, 'Search current word' },
     },

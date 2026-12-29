@@ -1,9 +1,10 @@
--- Adds the language servers of the buffer to the default status line:
+-- Adds the git branch and the language servers of the buffer to the default status line:
 --   ✓ ready   … starting, busy, or slow to answer   ✗ not running
 local M = {}
 
 -- Shorter requests are not shown, or typing would make it flicker.
 local SLOW_MS = 300
+local BRANCH_LENGTH = 40
 -- After this, a server that is not there is not going to start.
 local START_MS = 10000
 
@@ -29,7 +30,17 @@ local function enabled_servers(filetype)
   return servers[filetype]
 end
 
--- For the buffer of the window that the status line belongs to
+-- For the buffer of the window that the status line belongs to, or a short commit when no
+-- branch is checked out
+function M.branch()
+  local head = vim.fn.FugitiveHead(7)
+  if head == '' then return '' end
+  if vim.fn.strchars(head) > BRANCH_LENGTH then
+    head = vim.fn.strcharpart(head, 0, BRANCH_LENGTH - 1) .. '…'
+  end
+  return '\u{e0a0} ' .. head .. '  '
+end
+
 function M.lsp()
   local parts, running = {}, {}
   for _, client in ipairs(vim.lsp.get_clients({ bufnr = 0 })) do
@@ -97,6 +108,7 @@ function M.setup()
   -- The right side starts after the first %=
   local before, after = vim.o.statusline:match('^(.-%%=)(.*)$')
   if before then
+    before = "%{v:lua.require('conf/statusline').branch()}" .. before
     vim.o.statusline = before .. "%{%v:lua.require('conf/statusline').lsp()%}" .. after
   end
 end
