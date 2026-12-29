@@ -94,6 +94,14 @@
       bindkey "^[[1;5D" backward-word
 
       eval "$(zoxide init zsh)"
+
+      # A program that is killed, such as one in a container that stops, leaves the mouse and
+      # focus reports of the terminal on, which then show up as text in the prompt.
+      reset_terminal_reports() {
+        printf '\e[?1000l\e[?1002l\e[?1003l\e[?1004l\e[?1006l'
+      }
+      autoload -Uz add-zsh-hook
+      add-zsh-hook precmd reset_terminal_reports
     '';
 
     shellAliases = {
