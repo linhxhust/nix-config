@@ -45,6 +45,23 @@ local function inlay_toggle()
   vim.lsp.inlay_hint.enable(not vim.lsp.inlay_hint.is_enabled(filter), filter)
 end
 
+-- Unlike :b#, this does not open a buffer again that was closed with :bd
+local function last_buffer()
+  local current, last = vim.api.nvim_get_current_buf(), vim.fn.bufnr('#')
+  if last == current or vim.fn.buflisted(last) == 0 then
+    local others = vim.tbl_filter(function(buf)
+      return buf.bufnr ~= current
+    end, vim.fn.getbufinfo({ buflisted = 1 }))
+    table.sort(others, function(a, b) return a.lastused > b.lastused end)
+    last = others[1] and others[1].bufnr
+  end
+  if last then
+    vim.api.nvim_set_current_buf(last)
+  else
+    vim.notify('No other buffer')
+  end
+end
+
 local function blame_line()
   Snacks.git.blame_line({
     env = { GIT_PAGER = 'cat' }, -- a pager would stop after the first page
@@ -154,7 +171,7 @@ local function setup_mappings()
       ['<leader>bn'] = { ':bn<cr>', 'next buffer' },
       ['<leader>bp'] = { ':bp<cr>', 'prev buffer' },
       ['<leader>bd'] = { ':bd<cr>', 'close current buffer' },
-      ['<leader><tab>'] = { ':b#<cr>', 'last buffer' },
+      ['<leader><tab>'] = { last_buffer, 'last buffer' },
       ['<leader>sv'] = { ':vsplit<cr>', 'split vertically' },
       ['<leader>sh'] = { ':split<cr>', 'split horizontally' },
       -- misc
